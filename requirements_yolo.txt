@@ -1,0 +1,14 @@
+# YOLO Face Detection Requirements
+# Core computer vision and deep learning
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# Optional: For enhanced YOLO models (if using ultralytics)
+ultralytics>=8.0.0
+
+# Optional: For GPU acceleration (if CUDA available)
+# torch>=2.0.0
+# torchvision>=0.15.0
+
+# Utility packages
+pathlib2>=2.3.0
