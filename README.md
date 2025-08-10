@@ -1,113 +1,130 @@
-# Face Detection with Random Filipino Labels
+# Face Detection with Filipino Labels
 
-A modern face detection system using YOLOv8 with unique random Filipino/Visayan person labels and hybrid object detection.
+Real-time face detection system using YOLOv8 with custom Filipino/Visayan person labels.
 
-## ✨ Features
+## Features
 
-### 🎯 Detection System
-- **Hybrid Detection**: Face detection within person bounding boxes + general object detection
-- **YOLO Integration**: YOLOv8 for object detection with OpenCV face detection
-- **Real-time Processing**: Live camera feed with GPU acceleration support
-- **Clean Interface**: No header clutter, no center dots, just clean labels
+- Hybrid detection: face detection within person bounding boxes + object detection
+- YOLOv8 integration with OpenCV face detection
+- Real-time processing with GPU acceleration support
+- Clean interface without header clutter
+- Random unique Filipino/Visayan labels for each person
+- Interactive controls for customization
 
-### 🏷️ Random Person Labels
-Each person gets a unique random Filipino/Visayan label:
-- **"MO PASAR THIS SEM"** - You will pass this semester
-- **"BAGSAKUNON"** - Will fail  
-- **"WALAY UYAB"** - No girlfriend/boyfriend
-- **"SHIFT NA OY"** - Time to change course
-- **"DISKARTE LANG"** - Just use strategy
-- **"TAMANG HINTAY LANG"** - Just wait properly
-- **"SALAMAT NEXT"** - Thank you, next
-- **"BASTA MABUHI"** - As long as alive
+## Person Labels
 
-### 🎮 Interactive Controls
-- **Q** - Quit application
-- **L** - Toggle detailed labels on/off
-- **M** - Toggle face metrics display
-- **B** - Toggle confidence bars
-- **F** - Toggle face detection within people
-- **O** - Switch between ALL OBJECTS and FACES ONLY mode
-- **T** - Toggle movement trails
-- **X** - Cycle label styles (Modern/Classic/Minimal)
-- **C** - Adjust confidence threshold (0.3/0.5/0.7)
-- **S** - Take screenshot
-- **R** - Record video
-- **H** - Show detailed help
+The system randomly assigns unique Filipino/Visayan labels to each detected person:
 
-### 📦 Object Detection
+- "MO PASAR THIS SEM" (You will pass this semester)
+- "BAGSAKUNON" (Will fail)  
+- "WALAY UYAB" (No girlfriend/boyfriend)
+- "SHIFT NA OY" (Time to change course)
+- "DISKARTE LANG" (Just use strategy)
+- "TAMANG HINTAY LANG" (Just wait properly)
+- "SALAMAT NEXT" (Thank you, next)
+- "BASTA MABUHI" (As long as alive)
+
+## Controls
+
+- Q - Quit application
+- L - Toggle detailed labels on/off
+- M - Toggle face metrics display
+- B - Toggle confidence bars
+- F - Toggle face detection within people
+- O - Switch between ALL OBJECTS and FACES ONLY mode
+- T - Toggle movement trails
+- X - Cycle label styles (Modern/Classic/Minimal)
+- C - Adjust confidence threshold (0.3/0.5/0.7)
+- S - Take screenshot
+- R - Record video
+- H - Show detailed help
+
+## Object Detection
+
 Custom labels for common objects:
-- **Laptop** → "CODING MACHINE"
-- **Cell Phone** → "DISTRACTION DEVICE" 
-- **Book** → "KNOWLEDGE SOURCE"
-- **Chair** → "STUDY THRONE"
-- **Cup** → "CAFFEINE FUEL"
-- **Mouse** → "CLICK MASTER"
-- **Keyboard** → "TYPE WARRIOR"
+- Laptop → "CODING MACHINE"
+- Cell Phone → "DISTRACTION DEVICE" 
+- Book → "KNOWLEDGE SOURCE"
+- Chair → "STUDY THRONE"
+- Cup → "CAFFEINE FUEL"
+- Mouse → "CLICK MASTER"
+- Keyboard → "TYPE WARRIOR"
 
-## 🚀 Quick Start
-
-### Installation
+## Installation
 ```bash
-# Make sure you're in the project directory
+# Clone or download the repository
 cd face-age-detection
 
-# Activate virtual environment
-source .venv/bin/activate
+# Create virtual environment
+python -m venv .venv
 
-# Install dependencies (if needed)
+# Activate virtual environment
+source .venv/bin/activate    # Linux/Mac
+# OR
+.venv\Scripts\activate       # Windows
+
+# Install dependencies
 pip install -r requirements_yolo.txt
 
 # Run the detector
 python modern_yolo_detector.py
 ```
 
-### First Run
+## First Run
+
 - The YOLOv8 model (~6MB) will download automatically
 - Give camera permission when prompted
 - Multiple people will get different random labels
-- Press **H** for help during runtime
+- Press H for help during runtime
 
-## 🖥️ System Requirements
+## System Requirements
 
 ### Minimum
-- **OS**: Windows, macOS, or Linux
-- **Python**: 3.8+
-- **RAM**: 4GB
-- **Camera**: Any USB webcam
-- **Internet**: For first-time model download
+- OS: Windows, macOS, or Linux
+- Python: 3.8+
+- RAM: 4GB
+- Camera: Any USB webcam
+- Internet: For first-time model download
 
 ### Recommended  
-- **GPU**: NVIDIA GPU with CUDA (auto-detected)
-- **RAM**: 8GB+
-- **Camera**: HD webcam for better detection
+- GPU: NVIDIA GPU with CUDA (auto-detected)
+- RAM: 8GB+
+- Camera: HD webcam for better detection
 
-## 🔧 How It Works
+## How It Works
 
-1. **YOLO Detection**: Detects 80+ object types including people
-2. **Face Analysis**: For each person detected, runs face detection inside their bounding box
-3. **Random Labeling**: Assigns unique random Filipino/Visayan labels to each person
-4. **Object Labeling**: Shows fun custom labels for detected objects
-5. **Clean Display**: Simple, clean interface without clutter
+1. YOLO Detection: Detects 80+ object types including people
+2. Face Analysis: For each person detected, runs face detection inside their bounding box
+3. Random Labeling: Assigns unique random Filipino/Visayan labels to each person
+4. Object Labeling: Shows fun custom labels for detected objects
+5. Clean Display: Simple, clean interface without clutter
 
-## 📁 Project Structure
+## File Structure
 
 ```
 face-age-detection/
 ├── modern_yolo_detector.py    # Main detector application  
-├── yolov8n.pt                 # YOLOv8 model weights (auto-downloaded)
 ├── requirements_yolo.txt      # Python dependencies
-├── .venv/                     # Virtual environment with all packages
-└── README.md                  # This documentation
+├── README.md                  # This documentation
+├── .gitignore                 # Git ignore file
+└── .venv/                     # Virtual environment (created locally)
 ```
 
-## 🛠️ Troubleshooting
+Note: The .venv/ folder and yolov8n.pt model file are not included in Git - they're created/downloaded locally.
+
+## Troubleshooting
+
+### First Time Setup Issues
+```bash
+# Make sure you create the virtual environment first
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements_yolo.txt
+```
 
 ### "No module named 'cv2'"
-```bash
-source .venv/bin/activate
-python modern_yolo_detector.py
-```
+- Make sure virtual environment is activated: `source .venv/bin/activate`
+- Install dependencies: `pip install -r requirements_yolo.txt`
 
 ### Camera Not Found
 - Check if camera is connected
@@ -121,10 +138,10 @@ python modern_yolo_detector.py
 
 ### Model Download Issues
 - Check internet connection
-- Model downloads to `~/.ultralytics/` cache
+- Model downloads to ~/.ultralytics/ cache
 - Delete cache folder to re-download if corrupted
 
-## ⚙️ Customization
+## Customization
 
 ### Change Person Labels
 Edit the `person_labels` list in `modern_yolo_detector.py`:
@@ -146,32 +163,24 @@ model_size='n'             # Model size: n, s, m, l, x (bigger = slower but more
 ### Modify Object Labels
 Change the `custom_labels` dictionary to customize object names.
 
-## 📊 Performance
+## Performance
 
-- **Speed**: 30-60 FPS on modern CPUs, higher with GPU
-- **Memory**: ~500MB RAM usage
-- **Startup**: ~3-5 seconds (including model load)
-- **Model Size**: 6MB download on first run
+- Speed: 30-60 FPS on modern CPUs, higher with GPU
+- Memory: ~500MB RAM usage
+- Startup: ~3-5 seconds (including model load)
+- Model Size: 6MB download on first run
 
-## 🎯 Key Features Summary
+## Notes
 
-✅ **Random unique labels** for each person  
-✅ **Clean, minimal interface** without clutter  
-✅ **Hybrid detection** (faces in people + object detection)  
-✅ **Real-time processing** with GPU acceleration  
-✅ **Filipino/Visayan humor** in person labels  
-✅ **Interactive controls** for customization  
-✅ **Screenshot and recording** capabilities  
-✅ **Movement trails** and visual effects  
+- Person labels are randomly assigned and stay consistent per person during session
+- Face detection only works within person bounding boxes for accuracy
+- Object detection covers 80+ item types from YOLO's training
+- All processing happens locally - no data sent anywhere
+- Virtual environment must be created locally (not included in Git)
 
-## 📝 Notes
+## Getting Started
 
-- **Person labels are randomly assigned** and stay consistent per person during session
-- **Face detection only works within person bounding boxes** for accuracy
-- **Object detection covers 80+ item types** from YOLO's training
-- **All processing happens locally** - no data sent anywhere
-- **Virtual environment included** with all dependencies
-
-## 🎉 Ready to Use!
-
-Just run `python modern_yolo_detector.py` and enjoy your personalized face detection system with random Filipino labels! 🚀
+1. Create virtual environment: `python -m venv .venv`
+2. Activate it: `source .venv/bin/activate`
+3. Install dependencies: `pip install -r requirements_yolo.txt`
+4. Run: `python modern_yolo_detector.py`
